@@ -1,0 +1,21 @@
+.canvasShell {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background-color: var(--bg-obsidian);
+  touch-action: pan-y;
+}
+
+.labelLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+@media (min-width: 900px) {
+  .canvasShell {
+    height: clamp(296px, 44vh, 380px);
+  }
+}

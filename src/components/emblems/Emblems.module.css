@@ -1,0 +1,93 @@
+.compactSvg {
+  width: 68px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.previewSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.stageSvg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.orbitOuter {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: orbitSlow 16s linear infinite;
+}
+
+.orbitInner {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: orbitReverse 11s linear infinite;
+}
+
+.heartbeat {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: pulseDot 2.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+.slabTop {
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.animatedStage:hover .slabTop,
+.compactSvg:hover .slabTop,
+.previewSvg:hover .slabTop {
+  transform: translateY(-2px);
+}
+
+.paused .orbitOuter,
+.paused .orbitInner,
+.paused .heartbeat {
+  animation: none;
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitOuter,
+  .orbitInner,
+  .heartbeat {
+    animation: none;
+  }
+
+  .slabTop {
+    transition: none;
+  }
+}

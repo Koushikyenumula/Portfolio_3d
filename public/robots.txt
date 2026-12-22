@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koushikyenumula.vercel.app/sitemap.xml

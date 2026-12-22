@@ -1,0 +1,75 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.frameHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-obsidian);
+}
+
+.frameTitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.frameMode {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-ice);
+}
+
+.canvasWrap {
+  background-color: var(--bg-obsidian);
+  padding: var(--space-2);
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 900px) {
+  .canvasWrap {
+    height: clamp(296px, 44vh, 380px);
+    padding: 0;
+  }
+}
+
+.slabGroup {
+  cursor: pointer;
+  outline: none;
+}
+
+.slabGroup:focus-visible .slabTop {
+  stroke: var(--accent-ice);
+  stroke-width: 2;
+}
+
+.slabTop,
+.slabSideLeft,
+.slabSideRight,
+.connectorLine,
+.calloutLine {
+  transition:
+    fill var(--duration-fast) var(--ease-standard),
+    stroke var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
+}

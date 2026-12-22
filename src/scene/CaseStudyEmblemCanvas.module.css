@@ -1,0 +1,6 @@
+.stageCanvasWrap {
+  width: 100%;
+  height: 180px;
+  background-color: var(--bg-obsidian);
+  touch-action: pan-y;
+}
